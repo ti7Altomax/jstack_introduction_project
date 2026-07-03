@@ -5,7 +5,10 @@ export default function Post(props) {
   return (
     <>
       <article>
-        <strong>
+        <strong
+          onClick={() => props.onToggleRead(props.post.id)}
+          style={{ cursor: "pointer" }}
+        >
           {props.post.read ? <s>{props.post.title}</s> : props.post.title}
         </strong>
         <br />

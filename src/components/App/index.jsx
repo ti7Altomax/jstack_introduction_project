@@ -5,21 +5,21 @@ import PropTypes from "prop-types";
 export default function App() {
   const [posts, setPosts] = useState([
     {
-      id: Math.random(),
+      id: crypto.randomUUID,
       title: "Titulo",
       subtitle: "Subtitulo",
       likes: 20,
       read: true,
     },
     {
-      id: Math.random(),
+      id: crypto.randomUUID(),
       title: "Titulo 2",
       subtitle: "Subtitulo",
       likes: 10,
       read: false,
     },
     {
-      id: Math.random(),
+      id: crypto.randomUUID(),
       title: "Titulo 3",
       subtitle: "Subtitulo",
       likes: 50,
@@ -40,16 +40,29 @@ export default function App() {
     ]);
   }
 
+  const handleTroggleRead = (postId) => {
+    console.log(postId);
+    setPosts((prev) =>
+      prev.map((post) =>
+        post.id === postId ? { ...post, read: !post.read } : post,
+      ),
+    );
+  };
+
   function handleRemovePost(postId) {
     setPosts((prevState) => prevState.filter((post) => post.id !== postId));
-    console.log(`Id Excluido:  ${postId}`);
   }
 
   return (
     <>
       <button onClick={handleRefresh}>Adicionar</button>
       {posts.map((post) => (
-        <Post key={post.id} onRemove={handleRemovePost} post={post} />
+        <Post
+          key={post.id}
+          onRemove={handleRemovePost}
+          post={post}
+          onToggleRead={handleTroggleRead}
+        />
       ))}
     </>
   );
