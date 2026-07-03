@@ -40,7 +40,7 @@ export default function App() {
     ]);
   }
 
-  const handleTroggleRead = (postId) => {
+  const handleToggleRead = (postId) => {
     console.log(postId);
     setPosts((prev) =>
       prev.map((post) =>
@@ -61,7 +61,7 @@ export default function App() {
           key={post.id}
           onRemove={handleRemovePost}
           post={post}
-          onToggleRead={handleTroggleRead}
+          onToggleRead={handleToggleRead}
         />
       ))}
     </>

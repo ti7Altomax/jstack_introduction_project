@@ -14,7 +14,7 @@ export default function Post(props) {
         <br />
         <small>{props.post.subtitle}</small>
         <br />
-        {props.post.likes / 2}
+        {props.post.likes}
         <br />
         <button onClick={() => props.onRemove(props.post.id)}>Remover</button>
       </article>
