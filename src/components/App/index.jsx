@@ -31,16 +31,18 @@ export default function App() {
     setPosts((prevState) => [
       ...prevState, //o react só recebe o posts no momento que for chama atualização e recebe o valor
       {
-        id: Math.random(2),
+        id: crypto.randomUUID(),
         title: `Titulo ${prevState.length + 1}`,
         subtitle: `Subtitulo ${prevState.length + 1}`,
         likes: 30,
+        read: false,
       },
     ]);
   }
 
   function handleRemovePost(postId) {
-    setPosts((prevState) => prevState.filter((post) => post.id != postId));
+    setPosts((prevState) => prevState.filter((post) => post.id !== postId));
+    console.log(`Id Excluido:  ${postId}`);
   }
 
   return (

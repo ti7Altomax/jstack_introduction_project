@@ -19,7 +19,7 @@ export default function Post(props) {
   );
 }
 
-Post.PropTypes = {
+Post.propTypes = {
   onRemove: PropTypes.func.isRequired,
   post: PropTypes.shape({
     id: PropTypes.number.isRequired,
